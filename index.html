@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzería Jobbi's | Pizza al Paso & Focaccia | Neuquén</title>
+    <meta name="description" content="Pizzería Jobbi's - La mejor pizza al paso y focaccias artesanales de Neuquén. Pedí por WhatsApp. Juan B Justo 628.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #101010;
+            background-color: #FBF9EC;
+            line-height: 1.6;
+        }
+
+        /* ===== BRAND COLORS ===== */
+        :root {
+            --verde-oliva: #66664C;
+            --rojo-vino: #780313;
+            --beige-crema: #FBF9EC;
+            --verde-palido: #DFE3D3;
+            --rojo-suave: #BD9A91;
+            --beige-oscuro: #B4A88D;
+            --negro: #101010;
+            --gris: #505050;
+            --blanco: #F5F5F5;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(251, 249, 236, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(102, 102, 76, 0.15);
+            padding: 12px 0;
+        }
+        .navbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .navbar-logo {
+            height: 50px;
+            width: auto;
+            border-radius: 50%;
+        }
+        .navbar-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .navbar-links a {
+            text-decoration: none;
+            color: var(--verde-oliva);
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+        .navbar-links a:hover { color: var(--rojo-vino); }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: var(--verde-oliva);
+            transition: 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('img/hero.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.35);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 24px;
+        }
+        .hero-logo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin-bottom: 32px;
+            border: 4px solid rgba(251, 249, 236, 0.3);
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            font-weight: 700;
+            color: var(--beige-crema);
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+        .hero-tagline {
+            font-size: 20px;
+            color: var(--verde-palido);
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        .btn-menu {
+            background: transparent;
+            color: var(--beige-crema);
+            border: 2px solid var(--beige-crema);
+        }
+
+        /* ===== SECTIONS ===== */
+        section { padding: 100px 24px; }
+        .section-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--verde-oliva);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: var(--rojo-vino);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+        }
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--rojo-vino);
+            margin: 0 auto 60px;
+        }
+
+        /* ===== MENU ===== */
+        #menu { background: white; }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+        .menu-card {
+            background: var(--beige-crema);
+            overflow: hidden;
+        }
+        .menu-card-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+        .menu-card-body {
+            padding: 32px;
+        }
+        .menu-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--verde-oliva);
+            margin-bottom: 20px;
+        }
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 10px 0;
+            border-bottom: 1px dotted var(--beige-oscuro);
+        }
+        .menu-item-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--negro);
+        }
+        .menu-item-price {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--rojo-vino);
+            white-space: nowrap;
+            margin-left: 12px;
+        }
+        .menu-note {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 14px;
+            color: var(--gris);
+            font-style: italic;
+        }
+
+        /* ===== GALLERY ===== */
+        #galeria { background: var(--beige-crema); }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        .gallery-grid img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            transition: transform 0.4s;
+            cursor: pointer;
+        }
+        .gallery-grid img:hover { transform: scale(1.03); }
+
+        /* ===== NOSOTROS ===== */
+        #nosotros { background: white; }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--verde-oliva);
+            margin-bottom: 20px;
+        }
+        .about-text p {
+            font-size: 16px;
+            color: var(--gris);
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        .about-highlight {
+            display: inline-block;
+            background: var(--verde-palido);
+            color: var(--verde-oliva);
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 12px;
+        }
+
+        /* ===== HORARIOS & UBICACIÓN ===== */
+        #ubicacion {
+            background: var(--verde-oliva);
+            color: var(--beige-crema);
+        }
+        #ubicacion .section-title { color: var(--beige-crema); }
+        #ubicacion .section-subtitle { color: var(--rojo-suave); }
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+        .map-container {
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .hours-card {
+            padding: 40px;
+            background: rgba(255,255,255,0.08);
+        }
+        .hours-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-bottom: 28px;
+            color: var(--beige-crema);
+        }
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            font-size: 16px;
+        }
+        .hours-day { font-weight: 500; }
+        .hours-time { color: var(--verde-palido); }
+        .hours-closed { color: var(--rojo-suave); font-style: italic; }
+        .contact-info {
+            margin-top: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            color: var(--verde-palido);
+        }
+        .contact-item a {
+            color: var(--verde-palido);
+            text-decoration: none;
+        }
+        .contact-item a:hover { color: white; }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--negro);
+            color: var(--beige-oscuro);
+            padding: 40px 24px;
+            text-align: center;
+        }
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .footer-logo {
+            height: 60px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: var(--beige-oscuro);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover { color: white; }
+        .footer-copy {
+            font-size: 13px;
+            color: rgba(180,168,141,0.6);
+            margin-top: 16px;
+        }
+
+        /* ===== WHATSAPP FLOAT ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+            transition: transform 0.3s;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+        .whatsapp-float svg { width: 32px; height: 32px; fill: white; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar-links { display: none; }
+            .navbar-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 74px;
+                left: 0;
+                right: 0;
+                background: rgba(251, 249, 236, 0.98);
+                padding: 24px;
+                gap: 20px;
+                border-bottom: 1px solid rgba(102, 102, 76, 0.15);
+            }
+            .hamburger { display: flex; }
+            .hero h1 { font-size: 40px; }
+            .hero-tagline { font-size: 14px; letter-spacing: 2px; }
+            .hero-logo { width: 120px; height: 120px; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-grid { grid-template-columns: 1fr; gap: 32px; }
+            .about-img { height: 300px; }
+            .location-grid { grid-template-columns: 1fr; gap: 32px; }
+            .map-container { height: 280px; }
+            .section-title { font-size: 32px; }
+            section { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <img src="img/logo-circle.png" alt="Jobbi's" class="navbar-logo">
+            <ul class="navbar-links" id="navLinks">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <img src="img/logo-circle.png" alt="Jobbi's Logo" class="hero-logo">
+            <h1>Jobbi's</h1>
+            <p class="hero-tagline">Pizza al paso & Focaccia</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/5492996308162?text=Hola!%20Quiero%20hacer%20un%20pedido" class="btn btn-whatsapp">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Pedí por WhatsApp
+                </a>
+                <a href="#menu" class="btn btn-menu">Ver Menú</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENÚ -->
+    <section id="menu">
+        <div class="section-inner">
+            <h2 class="section-title">Nuestro Menú</h2>
+            <p class="section-subtitle">Pizza al paso & Focaccia artesanal</p>
+
+            <div class="menu-grid">
+                <!-- Pizzas Clásicas -->
+                <div class="menu-card">
+                    <img src="img/pizza-4.jpg" alt="Pizzas Clásicas" class="menu-card-img">
+                    <div class="menu-card-body">
+                        <h3 class="menu-card-title">Pizzas Clásicas</h3>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Muzza</span>
+                            <span class="menu-item-price">Consultá precio</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Doble Muzza</span>
+                            <span class="menu-item-price">Consultá precio</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Napolitana</span>
+                            <span class="menu-item-price">Consultá precio</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Jamón y Morrones</span>
+                            <span class="menu-item-price">Consultá precio</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Calabresa</span>
+                            <span class="menu-item-price">Consultá precio</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Fugazzeta</span>
+                            <span class="menu-item-price">Consultá precio</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizzas Especiales -->
+                <div class="menu-card">
+                    <img src="img/pizza-6.jpg" alt="Pizzas Especiales" class="menu-card-img">
+                    <div class="menu-card-body">
+                        <h3 class="menu-card-title">Pizzas Especiales</h3>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Jobbi's</span>
+                            <span class="menu-item-price">Consultá precio</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Bacon</span>
+                            <span class="menu-item-price">Consultá precio</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-item-name">4 Quesos</span>
+                            <span class="menu-item-price">Consultá precio</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Rúcula</span>
+                            <span class="menu-item-price">Consultá precio</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Roquefort</span>
+                            <span class="menu-item-price">Consultá precio</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Provolone</span>
+                            <span class="menu-item-price">Consultá precio</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Focaccias -->
+                <div class="menu-card">
+                    <img src="img/pizza-1.jpg" alt="Focaccias Artesanales" class="menu-card-img">
+                    <div class="menu-card-body">
+                        <h3 class="menu-card-title">Focaccias Artesanales</h3>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Focaccia Clásica</span>
+                            <span class="menu-item-price">Consultá precio</span>
+                        </div>
+                        <div class="menu-item">
+                            <span class="menu-item-name">Focaccia Especial</span>
+                            <span class="menu-item-price">Consultá precio</span>
+                        </div>
+                        <div class="menu-item" style="border:none; padding-top: 20px;">
+                            <span class="menu-item-name" style="font-style:italic; color: var(--gris);">Preguntá por la variedad del día</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="menu-note">Los precios pueden variar. Consultá disponibilidad y precios actualizados por WhatsApp.</p>
+        </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="galeria">
+        <div class="section-inner">
+            <h2 class="section-title">Nuestra Pizza</h2>
+            <p class="section-subtitle">Hecha con amor, servida con pasión</p>
+
+            <div class="gallery-grid">
+                <img src="img/pizza-2.jpg" alt="Pizza Jobbi's" loading="lazy">
+                <img src="img/pizza-3.jpg" alt="Pizza artesanal" loading="lazy">
+                <img src="img/pizza-5.jpg" alt="Pizza especial" loading="lazy">
+                <img src="img/pizza-7.jpg" alt="Pizza recién salida" loading="lazy">
+                <img src="img/pizza-8.jpg" alt="Focaccia artesanal" loading="lazy">
+                <img src="img/extra-1.jpg" alt="Preparación" loading="lazy">
+                <img src="img/extra-2.jpg" alt="Nuestro producto" loading="lazy">
+                <img src="img/extra-3.jpg" alt="Pizza del día" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros">
+        <div class="section-inner">
+            <h2 class="section-title">Nuestra Historia</h2>
+            <p class="section-subtitle">Tres hermanos, una pasión</p>
+
+            <div class="about-grid">
+                <img src="img/equipo-1.jpg" alt="El equipo de Jobbi's" class="about-img">
+                <div class="about-text">
+                    <h3>Una pizzería familiar con espíritu joven</h3>
+                    <p>Jobbi's es la historia de tres hermanos: <strong>Nico, Nayi y Mai</strong>. Después de un tiempo, reabrimos nuestras puertas el 25 de febrero de 2026 con la misma pasión de siempre pero con un espíritu renovado.</p>
+                    <p>Nuestra especialidad es la <strong>pizza al paso y las focaccias artesanales</strong>. Cada masa es preparada con dedicación, cada ingrediente es seleccionado con cuidado, y cada pizza sale del horno con el amor que nos caracteriza.</p>
+                    <p>Te esperamos para que disfrutes de la mejor pizza de Neuquén, ahora también al mediodía.</p>
+                    <span class="about-highlight">Desde 2026 en Juan B Justo 628</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UBICACIÓN & HORARIOS -->
+    <section id="ubicacion">
+        <div class="section-inner">
+            <h2 class="section-title">Encontranos</h2>
+            <p class="section-subtitle">Juan B Justo 628, Neuquén</p>
+
+            <div class="location-grid">
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3102.5!2d-68.0593!3d-38.9517!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDU3JzA2LjEiUyA2OMKwMDMnMzMuNSJX!5e0!3m2!1ses!2sar!4v1" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+                <div class="hours-card">
+                    <h3>Horarios</h3>
+                    <div class="hours-row">
+                        <span class="hours-day">Lunes a Viernes</span>
+                        <span class="hours-time">12:00 a 14:30 hs</span>
+                    </div>
+                    <div class="hours-row">
+                        <span class="hours-day">Lunes a Jueves</span>
+                        <span class="hours-time">19:30 a 23:30 hs</span>
+                    </div>
+                    <div class="hours-row">
+                        <span class="hours-day">Viernes y Sábados</span>
+                        <span class="hours-time">19:30 a 00:00 hs</span>
+                    </div>
+                    <div class="hours-row">
+                        <span class="hours-day">Domingos</span>
+                        <span class="hours-closed">Cerrado</span>
+                    </div>
+
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            <a href="https://maps.app.goo.gl/899VAP9pD53di8HA6" target="_blank">Juan B Justo 628, Neuquén</a>
+                        </div>
+                        <div class="contact-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                            <a href="https://wa.me/5492996308162">299 630 8162</a>
+                        </div>
+                        <div class="contact-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            <a href="https://www.instagram.com/pizzeriajobbis/" target="_blank">@pizzeriajobbis</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <img src="img/logo-circle.png" alt="Jobbi's" class="footer-logo">
+            <div class="footer-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#menu">Menú</a>
+                <a href="#galeria">Galería</a>
+                <a href="#nosotros">Nosotros</a>
+                <a href="#ubicacion">Ubicación</a>
+                <a href="https://www.instagram.com/pizzeriajobbis/" target="_blank">Instagram</a>
+                <a href="https://wa.me/5492996308162" target="_blank">WhatsApp</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Pizzería Jobbi's. Juan B Justo 628, Neuquén. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP FLOTANTE -->
+    <a href="https://wa.me/5492996308162?text=Hola!%20Quiero%20hacer%20un%20pedido" class="whatsapp-float" target="_blank" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <!-- SCRIPT -->
+    <script>
+        // Hamburger menu
+        document.getElementById('hamburger').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+        // Close menu on link click
+        document.querySelectorAll('.navbar-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>
